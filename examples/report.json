@@ -1,0 +1,15 @@
+{
+  "company": "Demo Technology Corp (fictional)",
+  "period": "2025 annual",
+  "financials": {
+    "currency": "TRY",
+    "revenue": 1200000,
+    "previousRevenue": 1000000,
+    "netProfit": 180000,
+    "currentAssets": 600000,
+    "currentLiabilities": 300000,
+    "totalDebt": 400000,
+    "equity": 800000
+  },
+  "text": "Demo Technology Corp annual report for 2025. These figures are fictional and intended for learning. Revenue increased compared with the previous period because the company acquired new enterprise customers. Subscription revenue accounts for a substantial share of sales. Management monitors foreign-currency software license costs and customer collection periods as its main operating risks. There is no approved timetable for expansion into new markets. This report does not announce a profit forecast for next year or a dividend decision."
+}
