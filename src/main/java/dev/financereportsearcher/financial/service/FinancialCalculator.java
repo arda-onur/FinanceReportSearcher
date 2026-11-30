@@ -15,7 +15,8 @@ public class FinancialCalculator {
 
     public Metrics calculate(Financials financials) {
         List<String> notes = new ArrayList<>();
-        var growth = divide(financials.revenue().subtract(financials.previousRevenue()).multiply(PERCENT_MULTIPLIER),
+        BigDecimal revenueChange = financials.revenue().subtract(financials.previousRevenue());
+        var growth = divide(revenueChange.multiply(PERCENT_MULTIPLIER),
                 financials.previousRevenue(), "Previous revenue is zero; revenue growth could not be calculated.", notes);
         var margin = divide(financials.netProfit().multiply(PERCENT_MULTIPLIER), financials.revenue(),
                 "Revenue is zero; net profit margin could not be calculated.", notes);

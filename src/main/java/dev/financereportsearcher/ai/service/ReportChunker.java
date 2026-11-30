@@ -15,7 +15,10 @@ public class ReportChunker {
             .build();
 
     public List<Document> split(Report report) {
-        Document document = new Document(report.getText(), Map.of("reportId", report.getId().toString()));
+        Document document = new Document(report.getText(), Map.of(
+                "reportId", report.getId().toString(),
+                "company", report.getCompany(),
+                "period", report.getPeriod()));
         List<Document> chunks = splitter.split(document);
         for (int index = 0; index < chunks.size(); index++) {
             chunks.get(index).getMetadata().put("chunk", index + 1);

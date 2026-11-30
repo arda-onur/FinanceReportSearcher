@@ -1,16 +1,12 @@
 package dev.financereportsearcher.report.service;
 
-import dev.financereportsearcher.ai.model.ReportSource;
 import dev.financereportsearcher.ai.service.ReportAiService;
-import dev.financereportsearcher.financial.model.Metrics;
 import dev.financereportsearcher.financial.service.FinancialCalculator;
 import dev.financereportsearcher.report.api.request.CreateReportRequest;
-import dev.financereportsearcher.report.api.response.QuestionAnswerResponse;
 import dev.financereportsearcher.report.api.response.ReportSummaryResponse;
-import dev.financereportsearcher.report.model.Report;
 import dev.financereportsearcher.report.exception.ReportNotFoundException;
+import dev.financereportsearcher.report.model.Report;
 import dev.financereportsearcher.report.repository.ReportRepository;
-import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
@@ -39,23 +35,13 @@ public class ReportService {
     }
 
     public List<ReportSummaryResponse> list() {
-        return repository.findAll().stream()
-                .sorted(Comparator.comparing(Report::getCompany).thenComparing(Report::getPeriod))
+        return repository.findAllByOrderByCompanyAscPeriodAsc().stream()
                 .map(this::toSummary)
                 .toList();
     }
 
     public ReportSummaryResponse get(UUID id) {
         return toSummary(findReport(id));
-    }
-
-    public QuestionAnswerResponse ask(UUID reportId, String question) {
-        Report report = findReport(reportId);
-        Metrics metrics = calculator.calculate(report.getFinancials());
-        List<ReportSource> sources = aiService.findSources(reportId, question);
-
-        String answer = aiService.answer(report, question, metrics, sources);
-        return new QuestionAnswerResponse(reportId, answer, metrics, sources);
     }
 
     private Report findReport(UUID id) {

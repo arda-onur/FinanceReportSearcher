@@ -14,14 +14,26 @@ spring:
       ddl-auto: create-drop
     open-in-view: false
   ai:
+    mcp:
+      client:
+        name: finance-report-searcher
+        type: SYNC
+        request-timeout: 20s
+        toolcallback:
+          enabled: false
+        streamable-http:
+          connections:
+            frankfurter:
+              url: https://mcp.frankfurter.dev
+              endpoint: /
     ollama:
       base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
       chat:
         options:
           model: ${CHAT_MODEL:qwen3.5:4b}
-          temperature: 0.1
-          num-ctx: 4096
-          num-predict: 768
+          temperature: 0
+          num-ctx: 8192
+          num-predict: 2048
       embedding:
         options:
           model: ${EMBEDDING_MODEL:embeddinggemma}

@@ -48,7 +48,7 @@ public class SampleReportLoader implements ApplicationRunner {
                     log.info("Loaded {} of {} sample reports.", loaded, reports.size());
                 }
             }
-            log.info("Sample loading complete. Use GET /api/reports to select a report.");
+            log.info("Sample loading complete. Ask questions through POST /api/questions.");
         }
     }
 }
